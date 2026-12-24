@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Join MASKO | Worker Registration</title>
+  <link rel="stylesheet" href="worker-register.css">
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="logo">MAS<span>KO</span></a>
+    <a href="workers.html">Find Workers</a>
+  </header>
+
+  <main>
+    <section class="register-container">
+      <p class="eyebrow">JOIN THE MASKO NETWORK</p>
+      <h1>Show the world <span>your skills.</span></h1>
+      <p class="intro">
+        Create your professional profile and let customers discover your work.
+      </p>
+
+      <form id="workerForm">
+
+        <h2>Account information</h2>
+
+        <label>Full name</label>
+        <input id="fullName" type="text" placeholder="Your full name" required>
+
+        <label>Email address</label>
+        <input id="email" type="email" placeholder="you@example.com" required>
+
+        <label>Phone / WhatsApp number</label>
+        <input id="phone" type="tel" placeholder="0240000000" required>
+
+        <label>Password</label>
+        <input id="password" type="password"
+          placeholder="At least 6 characters" minlength="6" required>
+
+        <h2>Professional information</h2>
+
+        <label>Your profession</label>
+        <select id="profession" required>
+          <option value="">Choose your profession</option>
+          <option>Carpenter</option>
+          <option>Electrician</option>
+          <option>Plumber</option>
+          <option>Painter</option>
+          <option>Mechanic</option>
+          <option>Fashion Designer</option>
+          <option>Graphic Designer</option>
+          <option>Photographer</option>
+          <option>Developer</option>
+          <option>Mason</option>
+          <option>Other</option>
+        </select>
+
+        <label>Location</label>
+        <input id="location" type="text"
+          placeholder="e.g. Accra, Ghana" required>
+
+        <label>Years of experience</label>
+        <input id="experience" type="number"
+          min="0" max="70" placeholder="e.g. 5" required>
+
+        <label>Describe your work</label>
+        <textarea id="description"
+          placeholder="Tell customers about your skills and services..."
+          maxlength="1000" required></textarea>
+
+        <h2>Your photographs</h2>
+
+        <label>Profile photo</label>
+        <input id="profilePhoto" type="file"
+          accept="image/jpeg,image/png,image/webp">
+
+        <p class="photo-note">
+          We'll connect photo uploading in the next step.
+        </p>
+
+        <button type="submit" id="registerButton">
+          Create my worker account
+        </button>
+
+        <p id="formMessage" role="status"></p>
+
+      </form>
+    </section>
+  </main>
+
+  <script type="module" src="worker-register.js"></script>
+</body>
+</html>

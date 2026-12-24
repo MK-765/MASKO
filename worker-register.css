@@ -1,0 +1,164 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #080e0c;
+  color: #f5f7f5;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+}
+
+header {
+  height: 75px;
+  padding: 0 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #20372e;
+}
+
+.logo {
+  color: white;
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-decoration: none;
+}
+
+.logo span {
+  color: #39e58c;
+}
+
+header a:last-child {
+  color: #39e58c;
+  text-decoration: none;
+}
+
+main {
+  padding: 55px 18px;
+}
+
+.register-container {
+  max-width: 650px;
+  margin: auto;
+  padding: 35px;
+  background: linear-gradient(145deg, #17271f, #0d1511);
+  border: 1px solid #294737;
+  border-radius: 18px;
+  box-shadow: 0 20px 70px #00000040;
+}
+
+.eyebrow {
+  color: #39e58c;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  margin-bottom: 16px;
+}
+
+h1 {
+  font-size: clamp(32px, 6vw, 48px);
+  line-height: 1.15;
+  margin-bottom: 15px;
+}
+
+h1 span {
+  color: #39e58c;
+}
+
+.intro {
+  color: #aabbb1;
+  line-height: 1.7;
+  margin-bottom: 35px;
+}
+
+form h2 {
+  font-size: 19px;
+  margin: 30px 0 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #294737;
+}
+
+form label {
+  display: block;
+  color: #d5e2d9;
+  font-size: 13px;
+  margin: 19px 0 9px;
+}
+
+form input,
+form select,
+form textarea {
+  width: 100%;
+  padding: 15px;
+  background: #0b1710;
+  border: 1px solid #315542;
+  border-radius: 9px;
+  color: white;
+  font-size: 14px;
+  outline: none;
+}
+
+form input:focus,
+form select:focus,
+form textarea:focus {
+  border-color: #39e58c;
+  box-shadow: 0 0 0 2px #39e58c20;
+}
+
+form input[type="file"] {
+  padding: 12px;
+}
+
+form textarea {
+  min-height: 130px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+form select option {
+  background: #0b1710;
+}
+
+.photo-note {
+  color: #91a99a;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+form button {
+  width: 100%;
+  margin-top: 30px;
+  padding: 17px;
+  border: none;
+  border-radius: 9px;
+  background: #39e58c;
+  color: #06150c;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+form button:hover {
+  background: #70f5ad;
+}
+
+#formMessage {
+  margin-top: 18px;
+  text-align: center;
+  font-size: 13px;
+}
+
+@media (max-width: 500px) {
+  main {
+    padding: 25px 12px;
+  }
+
+  .register-container {
+    padding: 23px 17px;
+  }
+}

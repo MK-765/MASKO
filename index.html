@@ -1,0 +1,265 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MASKO connects skilled professionals with customers looking for reliable services.">
+  <title>MASKO — Skills Meet Opportunity</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <a href="#home" class="logo">MAS<span>KO</span></a>
+
+    <nav class="nav-links">
+  <a href="#home">Home</a>
+  <a href="#services">Services</a>
+  <a href="#jobs">Find Jobs</a>
+  <a href="workers.html">Find Workers</a>
+  <a href="worker-register.html">Register as Worker</a>
+  <a href="#about">About</a>
+</nav>
+
+    <div class="nav-actions">
+      <button class="btn btn-outline" id="loginButton">Login</button>
+      <button class="btn btn-primary" id="joinButton">Join MASKO</button>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero" id="home">
+
+      <div class="hero-content reveal">
+        <span class="eyebrow">THE FUTURE OF SKILLED WORK</span>
+
+        <h1>
+          Your skills.<br>
+          Your future.<br>
+          <span>Your opportunity.</span>
+        </h1>
+
+        <p class="hero-description">
+          Discover talented professionals, showcase your skills
+          and connect with customers who need your services.
+          Your next opportunity starts with MASKO.
+        </p>
+
+        <form class="search-box" id="searchForm">
+          <input
+            type="search"
+            id="serviceSearch"
+            placeholder="What service do you need?"
+            aria-label="Search for a service"
+          >
+          <button type="submit">Search ↗</button>
+        </form>
+
+        <div class="hero-buttons">
+          <button class="btn btn-primary" id="exploreButton">
+            Explore services
+          </button>
+
+          <button class="btn btn-outline" id="findJobsButton">
+            Find work
+          </button>
+        </div>
+
+        <div class="stats">
+          <div>
+            <strong>∞</strong>
+            <small>Opportunities</small>
+          </div>
+
+          <div>
+            <strong>24/7</strong>
+            <small>Access</small>
+          </div>
+
+          <div>
+            <strong>1</strong>
+            <small>Marketplace</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="scene">
+
+        <div class="orb orb-one"></div>
+        <div class="orb orb-two"></div>
+        <div class="orb orb-three"></div>
+
+        <div class="platform">
+          <div class="platform-base"></div>
+
+          <div class="platform-screen">
+            <div class="screen-top">
+              MASKO
+              <span>● ONLINE</span>
+            </div>
+
+            <div class="screen-search"></div>
+
+            <div class="screen-cards">
+              <div class="screen-card">
+                <span>⚡</span>
+                <strong>Electrician</strong>
+              </div>
+
+              <div class="screen-card">
+                <span>🪚</span>
+                <strong>Carpenter</strong>
+              </div>
+
+              <div class="screen-card">
+                <span>🔧</span>
+                <strong>Plumber</strong>
+              </div>
+
+              <div class="screen-card">
+                <span>🏗️</span>
+                <strong>Builder</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="floating-card job-card">
+          <strong>✦ New opportunity</strong>
+          <small>Carpentry project available</small>
+        </div>
+
+        <div class="floating-card worker-card">
+          <strong>✦ Skills in demand</strong>
+          <small>Connect. Work. Grow.</small>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="section services" id="services">
+
+      <div class="section-heading reveal">
+        <span class="eyebrow">DISCOVER TALENT</span>
+        <h2>Explore popular services</h2>
+        <p>Find the right professional for your next project.</p>
+      </div>
+
+      <div class="service-grid">
+
+        <article class="service-card reveal" data-service="electrician">
+          <span class="service-icon">⚡</span>
+          <h3>Electricians</h3>
+          <p>Electrical installation, repairs and maintenance.</p>
+        </article>
+
+        <article class="service-card reveal" data-service="carpenter">
+          <span class="service-icon">🪚</span>
+          <h3>Carpenters</h3>
+          <p>Furniture, doors, cabinets and woodwork.</p>
+        </article>
+
+        <article class="service-card reveal" data-service="plumber">
+          <span class="service-icon">🔧</span>
+          <h3>Plumbers</h3>
+          <p>Water systems, pipe repairs and installation.</p>
+        </article>
+
+        <article class="service-card reveal" data-service="builder">
+          <span class="service-icon">🏗️</span>
+          <h3>Builders</h3>
+          <p>Construction, renovation and building projects.</p>
+        </article>
+
+        <article class="service-card reveal" data-service="painter">
+          <span class="service-icon">🎨</span>
+          <h3>Painters</h3>
+          <p>Interior and exterior painting services.</p>
+        </article>
+
+        <article class="service-card reveal" data-service="mechanic">
+          <span class="service-icon">🚗</span>
+          <h3>Mechanics</h3>
+          <p>Vehicle repair and maintenance.</p>
+        </article>
+
+        <article class="service-card reveal" data-service="fashion designer">
+          <span class="service-icon">👗</span>
+          <h3>Fashion Designers</h3>
+          <p>Custom clothing, tailoring and fashion.</p>
+        </article>
+
+        <article class="service-card reveal" data-service="welder">
+          <span class="service-icon">🔩</span>
+          <h3>Welders</h3>
+          <p>Metal fabrication and welding projects.</p>
+        </article>
+
+      </div>
+
+      <p class="empty-message" id="emptyMessage" hidden>
+        No matching services found. Try another search.
+      </p>
+
+    </section>
+
+    <section class="section jobs" id="jobs">
+
+      <div class="section-heading reveal">
+        <span class="eyebrow">OPPORTUNITIES</span>
+        <h2>Find your next job</h2>
+        <p>Discover projects and connect with customers.</p>
+      </div>
+
+      <div class="job-grid">
+
+        <article class="job-card-item reveal">
+          <span class="job-category">CONSTRUCTION</span>
+          <h3>House electrical work</h3>
+          <p>Looking for an electrician for a residential installation project.</p>
+          <small>📍 Accra, Ghana</small>
+          <button class="btn btn-outline job-button">View opportunity</button>
+        </article>
+
+        <article class="job-card-item reveal">
+          <span class="job-category">WOODWORK</span>
+          <h3>Furniture production</h3>
+          <p>Need a carpenter to build custom furniture.</p>
+          <small>📍 Kumasi, Ghana</small>
+          <button class="btn btn-outline job-button">View opportunity</button>
+        </article>
+
+        <article class="job-card-item reveal">
+          <span class="job-category">PLUMBING</span>
+          <h3>Water installation</h3>
+          <p>Looking for a plumber for a residential building.</p>
+          <small>📍 Tema, Ghana</small>
+          <button class="btn btn-outline job-button">View opportunity</button>
+        </article>
+
+      </div>
+
+    </section>
+
+    <section class="cta reveal" id="about">
+      <span class="eyebrow">YOUR NEXT CHAPTER</span>
+      <h2>Skills deserve opportunities.</h2>
+      <p>Find professionals or turn your skills into opportunities.</p>
+      <button class="btn btn-primary" id="ctaButton">
+        Get started ↗
+      </button>
+    </section>
+
+  </main>
+
+  <footer>
+    <a href="#home" class="logo">MAS<span>KO</span></a>
+    <p>© 2026 MASKO. Connecting Skills to Opportunities.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

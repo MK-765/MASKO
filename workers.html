@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Find Workers | MASKO</title>
+  <link rel="stylesheet" href="workers.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <a href="index.html" class="logo">MAS<span>KO</span></a>
+    <a href="index.html" class="back-link">← Home</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">THE MASKO PROFESSIONAL NETWORK</p>
+      <h1>Find the right <span>professional.</span></h1>
+      <p class="subtitle">
+        Discover talented people ready to help you get things done.
+      </p>
+
+      <div class="search-box">
+        <input id="searchInput" type="search"
+          placeholder="Search plumber, designer, electrician...">
+        <button id="searchButton">Search</button>
+      </div>
+    </section>
+
+    <section class="directory">
+      <div class="directory-heading">
+        <div>
+          <p class="eyebrow">EXPLORE TALENT</p>
+          <h2>Skilled professionals</h2>
+        </div>
+
+        <select id="categoryFilter">
+          <option value="all">All categories</option>
+          <option value="Electrician">Electricians</option>
+          <option value="Plumber">Plumbers</option>
+          <option value="Designer">Designers</option>
+          <option value="Developer">Developers</option>
+          <option value="Carpenter">Carpenters</option>
+          <option value="Photographer">Photographers</option>
+        </select>
+      </div>
+
+      <div id="workerList" class="worker-grid"></div>
+
+      <p id="emptyMessage" class="empty-message" hidden>
+        No workers found. Try another search.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 MASKO. Connecting Skills to Opportunities.</p>
+  </footer>
+
+  <script src="workers.js"></script>
+</body>
+</html>
