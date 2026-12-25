@@ -1,106 +1,106 @@
 
-// MASKO MARKETPLACE
+// ===================================
+// MASKO - MAIN APP JAVASCRIPT
+// ===================================
 
-// Smooth scrolling
-function scrollToSection(id) {
-  const section = document.getElementById(id);
+// CREATE A NEW POST
+function createPost() {
+  const input = document.getElementById("postInput");
+  const feed = document.getElementById("postFeed");
 
-  if (section) {
-    section.scrollIntoView({
-      behavior: "smooth"
-    });
-  }
-}
+  const message = input.value.trim();
 
-// Homepage buttons
-document.getElementById("exploreButton").addEventListener("click", () => {
-  scrollToSection("services");
-});
-
-document.getElementById("findJobsButton").addEventListener("click", () => {
-  scrollToSection("jobs");
-});
-
-// Search services
-const searchForm = document.getElementById("searchForm");
-const searchInput = document.getElementById("serviceSearch");
-const serviceCards = document.querySelectorAll(".service-card");
-const emptyMessage = document.getElementById("emptyMessage");
-
-searchForm.addEventListener("submit", (event) => {
-  event.preventDefault();
-
-  const searchTerm = searchInput.value.trim().toLowerCase();
-
-  if (!searchTerm) {
-    alert("Please enter a service to search.");
+  if (!message) {
+    alert("Please write something before posting.");
     return;
   }
 
-  let matches = 0;
+  const post = document.createElement("article");
+  post.className = "card";
 
-  serviceCards.forEach((card) => {
-    const serviceName = card.dataset.service;
-    const serviceText = card.innerText.toLowerCase();
+  const header = document.createElement("div");
+  header.className = "post-header";
 
-    const found =
-      serviceName.includes(searchTerm) ||
-      serviceText.includes(searchTerm);
+  const avatar = document.createElement("div");
+  avatar.className = "avatar";
 
-    card.style.display = found ? "block" : "none";
+  const userInfo = document.createElement("div");
 
-    if (found) matches++;
-  });
+  const username = document.createElement("strong");
+  username.textContent = "MASKO Member";
 
-  emptyMessage.hidden = matches !== 0;
+  const time = document.createElement("p");
+  time.textContent = "Just now";
+  time.style.cssText = "color:#829087;font-size:12px;margin-top:4px;";
 
-  scrollToSection("services");
-});
+  userInfo.append(username, time);
+  header.append(avatar, userInfo);
 
-// Clear search and show all services when input is cleared
-searchInput.addEventListener("input", () => {
-  if (searchInput.value.trim() === "") {
-    serviceCards.forEach((card) => {
-      card.style.display = "block";
-    });
+  const content = document.createElement("p");
+  content.textContent = message;
+  content.style.cssText = "line-height:1.7;margin:15px 0;white-space:pre-wrap;";
 
-    emptyMessage.hidden = true;
-  }
-});
+  const actions = document.createElement("div");
+  actions.className = "post-actions";
 
-// Login and registration placeholders
-document.getElementById("loginButton").addEventListener("click", () => {
-  alert("MASKO login system is coming soon.");
-});
+  const like = document.createElement("button");
+  like.textContent = "♡ Like";
+  like.onclick = () => likePost(like);
 
-function openRegistration() {
-  alert("MASKO registration system is coming soon.");
+  const comment = document.createElement("button");
+  comment.textContent = "💬 Comment";
+  comment.onclick = () => alert("Comments will be added soon!");
+
+  const share = document.createElement("button");
+  share.textContent = "↗ Share";
+  share.onclick = () => sharePost(message);
+
+  actions.append(like, comment, share);
+  post.append(header, content, actions);
+
+  feed.prepend(post);
+
+  input.value = "";
 }
 
-document.getElementById("joinButton").addEventListener("click", openRegistration);
-document.getElementById("ctaButton").addEventListener("click", openRegistration);
+// LIKE A POST
+function likePost(button) {
+  const liked = button.dataset.liked === "true";
 
-// Job buttons
-document.querySelectorAll(".job-button").forEach((button) => {
-  button.addEventListener("click", () => {
-    alert("Job details and applications are coming soon.");
-  });
-});
+  button.dataset.liked = String(!liked);
+  button.textContent = liked ? "♡ Like" : "♥ Liked";
+  button.style.color = liked ? "" : "#239b70";
+}
 
-// Scroll animations
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("show");
-      observer.unobserve(entry.target);
+// SHARE A POST
+async function sharePost(message = "") {
+  const shareData = {
+    title: "MASKO",
+    text: message || "Join MASKO - Connect. Work. Grow.",
+    url: window.location.href
+  };
+
+  try {
+    if (navigator.share) {
+      await navigator.share(shareData);
+    } else if (navigator.clipboard) {
+      await navigator.clipboard.writeText(
+        shareData.text + " " + shareData.url
+      );
+      alert("Share link copied!");
+    } else {
+      alert("Sharing is not supported on this browser.");
     }
-  });
-}, {
-  threshold: 0.12
-});
+  } catch (error) {
+    if (error.name !== "AbortError") {
+      alert("Unable to share right now.");
+    }
+  }
+}
 
-document.querySelectorAll(".reveal").forEach((element) => {
-  observer.observe(element);
-});
+// FIND WORKERS
+function findWorker(category) {
+  alert("You selected " + category + ". Worker discovery is coming soon!");
+}
 
-console.log("MASKO marketplace loaded successfully!");
+console.log("MASKO is running successfully!");
