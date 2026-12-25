@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Join MASKO</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+    }
+
+    .register-card {
+      background: white;
+      width: 100%;
+      max-width: 460px;
+      padding: 32px;
+      border-radius: 22px;
+      border: 1px solid var(--border);
+      box-shadow: 0 15px 50px rgba(0,0,0,.06);
+    }
+
+    .register-card h1 {
+      margin: 20px 0 8px;
+      color: var(--green);
+    }
+
+    .register-card p {
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    .register-card label {
+      display: block;
+      margin: 18px 0 7px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .register-card input {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      outline: none;
+    }
+
+    .register-card input:focus {
+      border-color: var(--green);
+    }
+
+    .register-card button {
+      width: 100%;
+      margin-top: 22px;
+    }
+
+    .back-link {
+      display: block;
+      text-align: center;
+      margin-top: 20px;
+      color: var(--green);
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="register-card">
+
+    <a href="index.html" class="logo">M<span>.</span> MASKO</a>
+
+    <h1>Create your account</h1>
+
+    <p>
+      Join MASKO. Connect with people, find skilled workers
+      and discover opportunities.
+    </p>
+
+    <form id="registerForm">
+
+      <label for="fullName">Full name</label>
+      <input id="fullName" type="text"
+        placeholder="Enter your full name" required>
+
+      <label for="email">Email address</label>
+      <input id="email" type="email"
+        placeholder="Enter your email" required>
+
+      <label for="phone">Phone number</label>
+      <input id="phone" type="tel"
+        placeholder="Enter your phone number" required>
+
+      <label for="location">Your location</label>
+      <input id="location" type="text"
+        placeholder="Example: Accra, Ghana" required>
+
+      <label for="password">Password</label>
+      <input id="password" type="password"
+        placeholder="Create a password" minlength="6" required>
+
+      <button type="submit" class="primary-btn">
+        Create MASKO Account
+      </button>
+
+    </form>
+
+    <a href="index.html" class="back-link">
+      Back to homepage
+    </a>
+
+  </div>
+
+  <script type="module" src="register.js"></script>
+
+</body>
+</html>

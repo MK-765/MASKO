@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#173d32">
+
+  <title>My Profile — MASKO</title>
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="profile.css">
+</head>
+
+<body>
+
+  <header class="topbar">
+    <a href="index.html" class="logo">M<span>.</span> MASKO</a>
+
+    <input
+      class="search-box"
+      type="search"
+      placeholder="Search MASKO..."
+    >
+
+    <div class="top-actions">
+      <a href="index.html" class="primary-btn">Home</a>
+    </div>
+  </header>
+
+  <main class="profile-layout">
+
+    <!-- PROFILE HEADER -->
+    <section class="profile-container">
+
+      <div class="profile-cover-photo" id="coverPhoto">
+
+        <button id="changeCoverBtn" class="cover-edit-btn">
+          ✎ Change cover
+        </button>
+
+        <input type="file" id="coverInput" accept="image/*" hidden>
+
+      </div>
+
+      <div class="profile-main">
+
+        <div class="profile-picture-area">
+
+          <img
+            id="profilePicture"
+            class="profile-picture"
+            src="https://placehold.co/150x150?text=MASKO"
+            alt="Profile picture"
+          >
+
+          <button id="changePictureBtn" class="picture-edit-btn">
+            ✎
+          </button>
+
+          <input type="file" id="pictureInput" accept="image/*" hidden>
+
+        </div>
+
+        <div class="profile-information">
+
+          <h1 id="profileName">Loading profile...</h1>
+
+          <p id="profileLocation">Your location</p>
+
+          <p id="profileProfession">MASKO Member</p>
+
+          <div class="profile-statistics">
+            <span><strong id="followersCount">0</strong> Followers</span>
+            <span><strong id="followingCount">0</strong> Following</span>
+            <span><strong id="postsCount">0</strong> Posts</span>
+          </div>
+
+        </div>
+
+        <div class="profile-buttons">
+          <button id="editProfileBtn" class="primary-btn">
+            Edit Profile
+          </button>
+        </div>
+
+      </div>
+
+      <!-- PROFILE TABS -->
+      <nav class="profile-tabs">
+        <button class="profile-tab active" data-tab="posts">Posts</button>
+        <button class="profile-tab" data-tab="about">About</button>
+        <button class="profile-tab" data-tab="photos">Photos</button>
+        <button class="profile-tab" data-tab="services">Services</button>
+      </nav>
+
+    </section>
+
+    <!-- PROFILE CONTENT -->
+    <section class="profile-content">
+
+      <div class="profile-section" id="postsSection">
+
+        <div class="profile-panel">
+          <h2>About Me</h2>
+          <p id="profileBio">
+            Tell people something about yourself.
+          </p>
+        </div>
+
+        <div class="profile-panel">
+          <h2>My Skills</h2>
+          <div id="skillsList">
+            <p>No skills added yet.</p>
+          </div>
+        </div>
+
+        <div class="profile-panel">
+          <h2>My Posts</h2>
+          <div id="myPosts">
+            <p>Your posts will appear here.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="profile-section" id="aboutSection" hidden>
+        <div class="profile-panel">
+          <h2>Personal Information</h2>
+          <p id="aboutDetails">Loading information...</p>
+        </div>
+      </div>
+
+      <div class="profile-section" id="photosSection" hidden>
+        <div class="profile-panel">
+          <h2>My Photos</h2>
+          <p>Your photos will appear here.</p>
+        </div>
+      </div>
+
+      <div class="profile-section" id="servicesSection" hidden>
+        <div class="profile-panel">
+          <h2>My Services</h2>
+          <p>Your professional services will appear here.</p>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script type="module" src="profile.js"></script>
+
+</body>
+</html>

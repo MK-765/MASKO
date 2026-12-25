@@ -1,0 +1,77 @@
+
+import { auth, db } from "./firebase.js";
+
+import {
+  createUserWithEmailAndPassword,
+  updateProfile
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+import {
+  doc,
+  setDoc,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const registerForm = document.getElementById("registerForm");
+
+registerForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const fullName = document.getElementById("fullName").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const location = document.getElementById("location").value.trim();
+  const password = document.getElementById("password").value;
+
+  const submitButton = registerForm.querySelector("button");
+
+  try {
+    submitButton.disabled = true;
+    submitButton.textContent = "Creating account...";
+
+    // Create Firebase account
+    const result = await createUserWithEmailAndPassword(
+      auth,
+      email,
+      password
+    );
+
+    const user = result.user;
+
+    // Set account display name
+    await updateProfile(user, {
+      displayName: fullName
+    });
+
+    // Save MASKO user profile
+    await setDoc(doc(db, "users", user.uid), {
+      uid: user.uid,
+      fullName: fullName,
+      email: email,
+      phone: phone,
+      location: location,
+
+      bio: "",
+      profilePhotoUrl: "",
+      coverPhotoUrl: "",
+
+      accountTypes: ["customer", "worker"],
+      profession: "",
+      skills: [],
+
+      createdAt: serverTimestamp()
+    });
+
+    alert("Welcome to MASKO! Your account was created successfully.");
+
+    window.location.href = "index.html";
+
+  } catch (error) {
+    console.error("Registration error:", error);
+
+    alert("Registration failed: " + error.message);
+
+    submitButton.disabled = false;
+    submitButton.textContent = "Create MASKO Account";
+  }
+});
